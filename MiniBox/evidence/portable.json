@@ -1,0 +1,23 @@
+{
+  "schema": "minibox-lab/1",
+  "at": "2026-12-29T09:46:43+00:00",
+  "os": "Windows",
+  "kernel": "11",
+  "python": "3.12.16",
+  "files": {
+    "before": "5b13ca5b3310ce2c66aabe7763c4d622209853429d38d216640f3d1f124f7cdd",
+    "hashes": [
+      "5b13ca5b3310ce2c66aabe7763c4d622209853429d38d216640f3d1f124f7cdd",
+      "38d3ddaab43ac129a6d455481ebf2b8692caba1880589d7610bf53d830cf58bd",
+      "5b13ca5b3310ce2c66aabe7763c4d622209853429d38d216640f3d1f124f7cdd"
+    ],
+    "writers": 12,
+    "accepted": 1,
+    "checks": [
+      true,
+      true,
+      true
+    ]
+  },
+  "trials": []
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniBox 公网控制台</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    /* 公网版补充样式：agent 在线横幅与引导弹层 */
+    .agent-banner{display:flex;align-items:center;gap:10px;padding:8px 16px;
+      font-size:13px;background:#2a2f3a;color:#c9d1d9;border-bottom:1px solid #3a4150}
+    .agent-banner .dot{width:8px;height:8px;border-radius:50%;background:#e0b341;flex:none}
+    .agent-banner.online .dot{background:#3fb950}
+    .agent-banner .spacer{flex:1}
+    .agent-banner button{background:#1f6feb;color:#fff;border:none;border-radius:6px;
+      padding:5px 12px;cursor:pointer;font-size:12px}
+    .guide{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;
+      align-items:center;justify-content:center;z-index:50;padding:20px}
+    .guide.show{display:flex}
+    .guide-box{background:#161b22;border:1px solid #30363d;border-radius:12px;
+      max-width:720px;width:100%;padding:24px;color:#c9d1d9;line-height:1.7}
+    .guide-box h3{margin:0 0 12px;color:#58a6ff}
+    .guide-box code{display:block;background:#0d1117;border:1px solid #30363d;
+      border-radius:8px;padding:12px;margin:12px 0;color:#7ee787;word-break:break-all;
+      font-family:Consolas,Monaco,monospace;font-size:13px}
+    .guide-box ol{padding-left:20px}
+    .guide-box .copy{background:#238636;color:#fff;border:none;border-radius:6px;
+      padding:6px 14px;cursor:pointer}
+    .guide-box .close{float:right;background:none;color:#8b949e;border:none;
+      font-size:20px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▣</span>
+      <div>
+        <div class="brand-title">MiniBox 公网控制台</div>
+        <div class="brand-sub">轻量级容器运行时 · 网页终端</div>
+      </div>
+    </div>
+    <div class="status-area">
+      <span id="rootBadge" class="badge badge-warn">检测中</span>
+      <span id="connBadge" class="badge badge-off">未连接</span>
+      <span id="clock" class="clock"></span>
+    </div>
+  </header>
+
+  <!-- agent 在线状态横幅 -->
+  <div id="agentBanner" class="agent-banner">
+    <span class="dot"></span>
+    <span id="agentBannerText">正在检测本地执行器（agent）…</span>
+    <span class="spacer"></span>
+    <button id="setupBtn">如何连接我的 Linux？</button>
+  </div>
+
+  <!-- 主体：左侧面板 + 右侧终端 -->
+  <main class="layout">
+    <aside class="panel">
+      <section class="card">
+        <div class="card-head">
+          <h2>容器</h2>
+          <button id="refreshBtn" class="icon-btn" title="刷新">↻</button>
+        </div>
+        <div id="containerList" class="container-list">
+          <div class="empty">暂无容器</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>资源总览</h2></div>
+        <div class="stat-grid">
+          <div class="stat"><div class="stat-num" id="statRunning">0</div><div class="stat-label">运行中</div></div>
+          <div class="stat"><div class="stat-num" id="statTotal">0</div><div class="stat-label">总容器</div></div>
+          <div class="stat"><div class="stat-num" id="statImages">0</div><div class="stat-label">镜像</div></div>
+        </div>
+        <div class="host-line" id="hostLine">宿主机信息加载中…</div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>快捷命令</h2></div>
+        <div class="quick-grid">
+          <button class="quick" data-cmd="ps -a">ps -a</button>
+          <button class="quick" data-cmd="images">images</button>
+          <button class="quick" data-cmd="stats --no-stream">stats</button>
+          <button class="quick" data-cmd="events">events</button>
+          <button class="quick" data-cmd="version">version</button>
+          <button class="quick" data-cmd="info">info</button>
+          <button class="quick" data-cmd="help">help</button>
+          <button class="quick" data-cmd="network ls">network</button>
+        </div>
+        <p class="hint">点击即在终端执行；也可直接在下方输入完整命令。</p>
+      </section>
+
+      <section class="card events-card">
+        <div class="card-head"><h2>最近事件</h2></div>
+        <div id="eventList" class="event-list"></div>
+      </section>
+    </aside>
+
+    <section class="terminal-wrap">
+      <div class="term-header">
+        <div class="term-tabs"><span class="term-tab active">● minibox — web terminal</span></div>
+        <div class="term-actions">
+          <button id="clearBtn" class="term-btn" title="清屏">清屏</button>
+          <button id="reconnectBtn" class="term-btn" title="重连">重连</button>
+        </div>
+      </div>
+
+      <div id="terminal" class="terminal" tabindex="0">
+        <div id="termOutput" class="term-output"></div>
+        <div class="term-input-line">
+          <span class="prompt">minibox ❯</span>
+          <input id="termInput" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="输入命令，如：run --name demo --rootfs ./rootfs -- /bin/sh">
+        </div>
+      </div>
+
+      <div class="term-footer">
+        <span id="termHint">提示：先在本机运行 agent 连接本页，终端命令才会在你的 Linux 上真实执行。</span>
+        <span class="shortcut">↑↓ 历史命令 · Ctrl+C 中断 · Ctrl+L 清屏</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 引导弹层：教用户如何在自己 Linux 上启动 agent -->
+  <div id="guide" class="guide">
+    <div class="guide-box">
+      <button id="guideClose" class="close">×</button>
+      <h3>让你的 Linux 成为这个控制台的"后台"</h3>
+      <p>网页本身没有 root，无法直接跑容器。请在<strong>你自己有 root 的 Linux / WSL2</strong>上执行一条命令，
+         它会主动连接本页面（无需公网 IP、无需端口映射）。连接成功后，任何人在这个网页终端输入的命令，
+         都会在你的 Linux 上真实执行。</p>
+      <ol>
+        <li>确保已进入 MiniBox 项目目录（含 <code style="display:inline;padding:2px 6px">agent.py</code> 与 <code style="display:inline;padding:2px 6px">minibox.py</code>）。</li>
+        <li>复制下面这条命令，在你的 Linux 终端里运行：</li>
+      </ol>
+      <code id="agentCmd">sudo python3 agent.py --relay ...</code>
+      <button id="copyBtn" class="copy">复制命令</button>
+      <p id="copyTip" style="color:#7ee787"></p>
+      <p style="color:#8b949e;font-size:12px">看到页面顶部横幅变成绿色"执行器已连接"即可。agent 断开会自动重连。</p>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

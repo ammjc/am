@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniBox 控制台 · Web Terminal</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▣</span>
+      <div>
+        <div class="brand-title">MiniBox 控制台</div>
+        <div class="brand-sub">轻量级容器运行时 · Web Terminal</div>
+      </div>
+    </div>
+    <div class="status-area">
+      <a style="color:#68dbc3" href="/lab.html" target="_blank" rel="noreferrer">隔离实验台 ↗</a>
+      <span id="rootBadge" class="badge badge-warn">检测中</span>
+      <span id="connBadge" class="badge badge-off">未连接</span>
+      <span id="clock" class="clock"></span>
+    </div>
+  </header>
+
+  <!-- 主体：左侧面板 + 右侧终端 -->
+  <main class="layout">
+    <!-- 左侧管理面板 -->
+    <aside class="panel">
+      <section class="card">
+        <div class="card-head">
+          <h2>容器</h2>
+          <button id="refreshBtn" class="icon-btn" title="刷新">↻</button>
+        </div>
+        <div id="containerList" class="container-list">
+          <div class="empty">暂无容器</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>资源总览</h2></div>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="stat-num" id="statRunning">0</div>
+            <div class="stat-label">运行中</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="statTotal">0</div>
+            <div class="stat-label">总容器</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" id="statImages">0</div>
+            <div class="stat-label">镜像</div>
+          </div>
+        </div>
+        <div class="host-line" id="hostLine">宿主机信息加载中…</div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>快捷命令</h2></div>
+        <div class="quick-grid">
+          <button class="quick" data-cmd="ps -a">ps -a</button>
+          <button class="quick" data-cmd="images">images</button>
+          <button class="quick" data-cmd="stats --no-stream">stats</button>
+          <button class="quick" data-cmd="events">events</button>
+          <button class="quick" data-cmd="version">version</button>
+          <button class="quick" data-cmd="info">info</button>
+          <button class="quick" data-cmd="help">help</button>
+          <button class="quick" data-cmd="network ls">network</button>
+        </div>
+        <p class="hint">点击即在终端执行；也可直接在下方输入完整命令。</p>
+      </section>
+
+      <section class="card events-card">
+        <div class="card-head"><h2>最近事件</h2></div>
+        <div id="eventList" class="event-list"></div>
+      </section>
+    </aside>
+
+    <!-- 右侧终端 -->
+    <section class="terminal-wrap">
+      <div class="term-header">
+        <div class="term-tabs">
+          <span class="term-tab active">● minibox — bash</span>
+        </div>
+        <div class="term-actions">
+          <button id="clearBtn" class="term-btn" title="清屏">清屏</button>
+          <button id="reconnectBtn" class="term-btn" title="重连">重连</button>
+        </div>
+      </div>
+
+      <div id="terminal" class="terminal" tabindex="0">
+        <div id="termOutput" class="term-output"></div>
+        <div class="term-input-line">
+          <span class="prompt">minibox ❯</span>
+          <input id="termInput" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="输入命令，如：run --name demo --rootfs ./rootfs -- /bin/sh -c 'echo HI'">
+        </div>
+      </div>
+
+      <div class="term-footer">
+        <span id="termHint">提示：首次使用请先运行 install_deps.sh 与 make_rootfs.sh（见 README）</span>
+        <span class="shortcut">↑↓ 历史命令 · Ctrl+C 中断 · Ctrl+L 清屏</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

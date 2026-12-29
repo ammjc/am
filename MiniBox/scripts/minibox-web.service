@@ -1,0 +1,20 @@
+[Unit]
+Description=MiniBox Web Console (terminal + dashboard)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/minibox
+# 仅监听本机
+Environment=MINIBOX_WEB_AUDIT=/opt/minibox/audit.log
+Environment=MINIBOX_HOME=/var/lib/minibox
+ExecStart=/usr/bin/python3 -m minibox_web.app \
+  --host 127.0.0.1 --port 8080 \
+  --minibox-dir /opt/minibox \
+  --no-browser
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

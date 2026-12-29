@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MiniBox · 隔离实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#15293c;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;--a:#007b6c;--b:#3164cd;--sub:#54677b;--line:#dbe4ea}
+header{background:#10263b;color:white}main,.bar{max-width:1190px;margin:auto;padding:0 32px}.bar,.row,nav,.between{display:flex;align-items:center;gap:14px}.bar{height:72px}.bar strong{font-size:23px;letter-spacing:-.6px}.bar span{color:#bed0df;border-left:1px solid #40566a;padding-left:15px}.fill{flex:1}button,select{font:inherit;font-size:14px;border:1px solid var(--line);background:white;color:inherit;padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:600}button:hover{filter:brightness(.94)}:focus-visible{outline:3px solid #eda547;outline-offset:3px}.bar button{background:transparent;border-color:#62758a}.bar .primary{background:#8aefd8;color:#10263b;border-color:transparent}
+h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1px;line-height:1.35}h2{font-size:18px}h3{font-size:15px}p,.muted,small{color:var(--sub)}p{font-size:14px;margin-top:6px}.eyebrow{font:600 12px/2 Consolas,monospace;color:var(--a);letter-spacing:1.8px;margin-bottom:4px}
+.between{justify-content:space-between}.lead{padding:32px 0 25px}.tag{padding:5px 11px;background:#dcf5ed;border-radius:6px;color:#006557;font-size:13px;font-weight:600;display:inline-block}.amber{color:#8d5106;background:#fff0d9}
+nav{border-bottom:1px solid #cad7e1;gap:30px;margin-bottom:20px}nav button{border:0;border-radius:0;background:transparent;padding:10px 0 13px;color:var(--sub);border-bottom:3px solid transparent;font-size:15px}nav button.on{color:var(--a);border-color:var(--a)}nav b{font:14px Consolas,monospace;margin-right:8px}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}.card{border:1px solid var(--line);background:white;border-radius:14px;padding:22px 24px;min-width:0;box-shadow:0 2px 5px #163c5403}.plot{margin-top:15px;background:radial-gradient(#d9e4ec 1px,transparent 1px) 0 0/14px 14px,#f8fbfd;border-radius:10px;text-align:center}.plot svg{width:100%;max-height:294px;vertical-align:middle}.result{display:flex;gap:13px;align-items:flex-start;padding:19px 0;border-bottom:1px solid #e8edf1}.result:last-child{border:0;padding-bottom:0}.icon{background:#dcf5ed;color:#007966;border-radius:50%;font:700 16px/26px sans-serif;text-align:center;width:26px;flex:none}.fail{color:#a63434;background:#ffebeb}.result p{font-size:13px}.lower{margin-top:18px}.scroll{overflow:auto}table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;margin-top:12px;white-space:nowrap}th,td{padding:11px 13px;border-bottom:1px solid #e6eef4}th{background:#f5f8fb;color:var(--sub);font-weight:500;font-size:13px}tr:last-child td{border:0}code,pre,.num{font-family:Consolas,monospace}code{font-size:13px}pre{background:#10263b;color:#92efd5;padding:15px;border-radius:8px;overflow:auto;font-size:14px}footer{display:flex;justify-content:space-between;align-items:center;padding:23px 0 32px;color:var(--sub);font-size:13px;gap:12px;flex-wrap:wrap}.switch{display:flex;gap:3px;padding:3px;background:#edf3f6;border-radius:8px}.switch button{border:0;background:none;padding:5px 12px;color:var(--sub);font-size:13px}.switch button.on{background:white;color:var(--a);box-shadow:0 1px 4px #10263b18;border-radius:6px}.link{padding:0;border:none;color:var(--a);background:none;white-space:nowrap}dialog{max-width:min(600px,92%);border:0;border-radius:15px;padding:28px}dialog::backdrop{background:#0c223c88}dialog h3{margin-top:20px}#msg{color:#ad3b22}input[type=range]{width:100%;accent-color:var(--a)}.big{font:600 30px/1.6 Consolas,monospace;color:var(--a)}.raw{overflow-wrap:anywhere;white-space:normal}details{margin-top:12px}summary{cursor:pointer;color:var(--a);font-weight:600}.legend{display:flex;gap:20px;font-size:13px;margin:10px 0;color:var(--sub)}
+@media(max-width:840px){.grid{grid-template-columns:1fr}.bar,main{padding:0 16px}.bar span,.bar #print{display:none}.card{padding:17px}.lead{flex-wrap:wrap;gap:10px;padding:23px 0 14px}.bar{gap:8px;height:64px}.bar button{font-size:13px;padding:7px 10px}.bar strong{font-size:19px}nav{gap:18px}nav button{font-size:14px}nav b{display:none}h1{font-size:25px}.between{flex-wrap:wrap}.plot{margin-inline:-10px}.switch button{padding:5px 8px}}
+@media print{.bar button,footer button,.link,.switch,nav button:not(.on),input{display:none}body{background:white}header{background:white;color:#10263b}.card{break-inside:avoid;box-shadow:none}.grid{grid-template-columns:1.55fr 1fr}.card{padding:12px}main{padding:0}.lead{padding:15px 0}code{white-space:normal;overflow-wrap:anywhere}*{print-color-adjust:exact}}
+</style>
+<header><div class="bar"><svg width="34" height="37" viewBox="0 0 36 38" aria-hidden="true"><path fill="#89f1da" d="M2 10 18 1 34 10 18 19Z"/><path fill="#45b9b6" d="M2 14 16 22V37L2 29Z"/><path fill="#cbfff4" d="M34 14 20 22V37L34 29Z"/></svg><strong>MiniBox</strong><span>隔离实验台</span><div class="fill"></div><button id="how">复现实验</button><button id="print">打印本页</button><button class="primary" id="load">导入报告 ↑</button><input hidden type="file" id="file" accept=".json"></div></header>
+<main>
+<div id="msg" role="alert"></div>
+<div class="between lead"><div><div class="eyebrow">MINIBOX / LAB &nbsp; 1.1</div><h1 id="title"></h1><p id="caption"></p></div><span id="badge" class="tag"></span></div>
+<nav><button class="on"><b>01</b>文件隔离</button><button><b>02</b>CPU 限流</button><button><b>03</b>命名空间</button></nav>
+<div id="view"></div>
+<footer><span id="origin"></span><div class="row"><button class="link" id="reset">恢复内置记录</button><button class="link" id="save">导出原始 JSON ↓</button></div></footer>
+</main>
+<dialog id="guide"><div class="between"><h2>在自己的机器上复现</h2><button onclick="this.closest('dialog').close()">关闭</button></div>
+<h3>01　Windows / Linux · 文件与并发</h3><p>在 MiniBox 项目目录运行 Python 3.10 以上版本，实验仅使用临时目录。Linux 请把 python 换成 python3。</p><pre>python lab.py</pre><p>导入 evidence/portable.json，核对写入前后的摘要和登记次数。</p>
+<h3>02　Ubuntu · 内核取证</h3><p>在专用 Linux 实验机准备 busybox-static、util-linux、libcap2，确认可写的 cgroup v2。负载有超时上限。</p><pre>sudo python3 lab.py --doctor
+sudo python3 lab.py --linux</pre><p>只有运行完成后才会写入 evidence/linux.json。导入后查看两个配额下的采样点和命名空间标识。页面在本地读取文件，不会上传数据。</p></dialog>
+<script>
+const embedded={
+  "schema": "minibox-lab/1",
+  "at": "2026-12-29T09:46:43+00:00",
+  "os": "Windows",
+  "kernel": "11",
+  "python": "3.12.16",
+  "files": {
+    "before": "5b13ca5b3310ce2c66aabe7763c4d622209853429d38d216640f3d1f124f7cdd",
+    "hashes": [
+      "5b13ca5b3310ce2c66aabe7763c4d622209853429d38d216640f3d1f124f7cdd",
+      "38d3ddaab43ac129a6d455481ebf2b8692caba1880589d7610bf53d830cf58bd",
+      "5b13ca5b3310ce2c66aabe7763c4d622209853429d38d216640f3d1f124f7cdd"
+    ],
+    "writers": 12,
+    "accepted": 1,
+    "checks": [
+      true,
+      true,
+      true
+    ]
+  },
+  "trials": []
+};
+const $=id=>document.getElementById(id), tabs=[...document.querySelectorAll('nav button')];
+let data=embedded, tab=0, phase=1, full=false, group=0, budget=25;
+const names=['pid','mnt','uts','ipc','net'], labels=['进程编号','挂载视图','主机名','进程间通信','网络栈'];
+function heading(title,caption,status,warn=false){
+ $('title').textContent=title;$('caption').textContent=caption;$('badge').textContent=status;$('badge').className='tag'+(warn?' amber':'');
+}
+function result(ok,title,note){return '<div class="result"><span class="icon '+(ok?'':'fail')+'">'+(ok?'✓':'!')+'</span><div><h3>'+title+'</h3><p>'+note+'</p></div></div>'}
+function table(head,rows){return '<div class="scroll"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function draw(){
+ tabs.forEach((b,i)=>{b.classList.toggle('on',tab===i);b.setAttribute('aria-pressed',tab===i)});
+ $('origin').textContent=(data===embedded?'内置记录':'导入记录')+'  ·  '+data.os+' '+data.kernel+'  ·  Python '+data.python+'  ·  '+new Date(data.at).toLocaleString('zh-CN',{hour12:false});
+ [files,cpu,ns][tab]();
+}
+function box(x,y,color,name,txt){
+ return `<g transform="translate(${x} ${y})"><ellipse cy="30" rx="64" ry="10" fill="#10365609"/><path d="M-52 -17 0 7 52 -17V12L0 37 -52 12Z" fill="${color}"/><path d="M0 7 52 -17V12L0 37Z" fill="#0b223e" opacity=".25"/><path d="M-52 -17 0 -42 52 -17 0 7Z" fill="${color}"/><path d="M-52 -17 0 -42 52 -17 0 7Z" fill="white" opacity=".33"/><path d="M-25 -17 0 -29 25 -17 0 -5Z" stroke="white" stroke-width="2" fill="none"/><path d="M-39 1 -27 7" stroke="white" stroke-width="3" stroke-linecap="round"/><text y="62" font-weight="700" font-size="17">${name}</text><text y="84" font-size="15" fill="${color}">${txt}</text></g>`
+}
+function files(){
+ const f=data.files,h=f.hashes,ok=h[0]===f.before&&h[1]!==f.before&&h[2]===f.before&&f.checks[0];
+ const checks=[ok,f.checks[1],f.checks[2]&&f.accepted===1];
+ heading('改写 A 的文件，会影响 B 吗？','从同一份镜像目录创建两份写副本，比较 version.txt 的 SHA-256 摘要。',data.os+' · 文件实验记录');
+ const shown=phase?h:[f.before,f.before,f.before], changed=i=>shown[i]!==f.before;
+ $('view').innerHTML=`<div class="grid"><section class="card"><div class="between"><h2>写入路径</h2><div class="switch"><button id="pre" class="${phase?'':'on'}">写入前</button><button id="post" class="${phase?'on':''}">写入后</button></div></div>
+ <div class="plot"><svg viewBox="0 0 610 270" role="img" aria-label="原镜像分别复制为 A 和 B，只有 A 执行写入" text-anchor="middle" fill="#183048">
+ <path d="M259 53H157Q147 53 147 63V121M351 53H453Q463 53 463 63V121" stroke="#839caf" stroke-width="2" fill="none" stroke-dasharray="5 4"/><path d="M141 117L147 126L153 117M457 117L463 126L469 117" fill="#839caf"/>
+ ${box(305,54,'#294c70','原始镜像',changed(0)?'已改变':'base')}
+ ${box(147,172,changed(1)?'#3366cf':'#008573','副本 A',changed(1)?'writer-A · 已改写':'base')}
+ ${box(463,172,changed(2)?'#3366cf':'#008573','副本 B',changed(2)?'摘要改变':'base · 未改写')}
+ </svg></div></section>
+ <section class="card"><div class="between"><h2>实验结论</h2><span class="tag ${checks.every(Boolean)?'':'amber'}">${checks.filter(Boolean).length} / 3 通过</span></div>
+ ${result(ok,'写入隔离',ok?'写入 A 后，原镜像与 B 的文件摘要仍与初始值相同。':'写入结果与预期不一致，请核对下方摘要。')}
+ ${result(checks[1],'删除隔离',checks[1]?'清理 A 后，仍能从原镜像和 B 读到初始内容。':'清理后的文件检查没有通过。')}
+ ${result(checks[2],'同名并发保护',f.writers+' 个线程同时申请同一名称，实际登记 '+f.accepted+' 次。')}</section></div>
+ <section class="card lower"><div class="between"><h2>文件指纹 · ${phase?'写入后':'写入前'}</h2><button class="link" id="toggle">${full?'收起':'展开完整'} SHA-256</button></div>
+ ${table(['对象','相对路径','SHA-256','与初始值比较'],shown.map((v,i)=>[['原始镜像','副本 A','副本 B'][i],'<code>/version.txt</code>','<code class="raw">'+(full?v:v.slice(0,16)+' … '+v.slice(-8))+'</code>',changed(i)?'已变化':'一致']))}
+ <p>此项仅验证临时目录副本和状态登记。Linux 内核隔离结果请查看「命名空间」。</p></section>`;
+ $('pre').onclick=()=>{phase=0;draw()};$('post').onclick=()=>{phase=1;draw()};$('toggle').onclick=()=>{full=!full;draw()};
+}
+function cpu(){
+ const t=data.trials;
+ if(!t.length){
+ heading('一颗核心，能分给容器多少时间？','拖动配额，查看连续忙循环在每个 100 ms 周期里的理论可用时间。','原理示意 · 未加载内核数据',true);
+ $('view').innerHTML=`<div class="grid"><section class="card"><h2>调度时间预算</h2><div class="legend">■ 可运行时间　<span style="color:#899aa8">■ 预算耗尽后等待</span></div><div id="bars"></div></section><section class="card"><h2>设置 CPU 配额</h2><div class="big" id="cores"></div><input aria-label="CPU 百分比" type="range" min="5" max="100" step="5" id="range" value="${budget}"><pre id="cmd"></pre><p id="explain"></p></section></div><section class="card lower"><h2>如何验证限流？</h2><p>在 Linux 上分别以 0.25 核和 0.75 核运行相同的单线程忙循环。用 cpu.stat 的累计 CPU 时间差除以实际采样时长，得到平均用核数。节流时间单独统计。</p><pre>sudo python3 lab.py --linux</pre><p>通过右上角导入 evidence/linux.json 后，这里将显示采样曲线。示意数据不会写入报告。</p></section>`;
+ const update=()=>{budget=+$('range').value;$('cores').textContent=(budget/100).toFixed(2)+' 核';$('cmd').textContent='cpu.max   '+budget*1000+' 100000';$('explain').textContent='每 100 ms 可用 '+budget+' ms，若用满预算，剩余 '+(100-budget)+' ms 需等待下个周期。';
+ $('bars').innerHTML='<svg viewBox="0 0 540 195" width="100%">'+[0,1,2].map(i=>`<g transform="translate(12 ${i*61+9})"><text y="20" fill="#52697a">周期 ${i+1}</text><rect x="75" width="430" height="28" rx="4" fill="#dce5eb"/><rect x="75" width="${4.3*budget}" height="28" rx="4" fill="#008572"/><text x="75" y="46" font-size="13" fill="#52697a">${100*i} ms</text><text x="505" y="46" text-anchor="end" font-size="13" fill="#52697a">${100*(i+1)} ms</text></g>`).join('')+'</svg>'};
+ $('range').oninput=update;update();return;
+ }
+ heading('同一负载，两档 CPU 配额','顺序运行单线程忙循环。横轴为采样序号，纵轴为区间平均用核数。','已导入 · Linux 采样');
+ const series=t.map(tr=>tr.raw.slice(1).map((v,i)=>(v[1]-tr.raw[i][1])*1000/(v[0]-tr.raw[i][0])));
+ const max=Math.max(1,...series.flat()),Y=v=>210-180*v/max;
+ const chart='<svg viewBox="0 0 600 250" width="100%">'+[0,.25,.5,.75,1].map(u=>`<path d="M55 ${Y(u*max)}H574" stroke="#dbe4ea"/><text x="8" y="${Y(u*max)+4}" font-size="13">${(u*max).toFixed(2)}</text>`).join('')+series.map((s,i)=>`<polyline fill="none" stroke="${i?'#3464cc':'#008573'}" stroke-width="3.5" points="${s.map((v,j)=>(55+j*518/(s.length-1))+','+Y(v)).join(' ')}"/>`).join('')+'<text x="55" y="236">1</text><text x="557" y="236">'+series[0].length+'</text></svg>';
+ $('view').innerHTML=`<div class="grid"><section class="card"><h2>CPU 用量 · 核</h2><div class="legend"><span style="color:#008573">● 0.25 核组</span><span style="color:#3464cc">● 0.75 核组</span></div>${chart}</section><section class="card"><h2>平均用核数</h2>${t.map(v=>'<div class="big">'+v.mean.toFixed(3)+' 核</div><p>配额 '+v.quota+' 核 · 采样 '+v.elapsed+' s · 节流 '+(v.throttle/1000).toFixed(1)+' ms</p>').join('')}${result(t[1].mean>t[0].mean&&t.every(v=>v.throttle>0&&v.mean>0&&v.mean<=v.quota+.08),'限流判据','两组均有节流，用量为正且未超配额 0.08 核以上，高配额组平均用量更高。')}</section></div>
+ <section class="card lower"><h2>控制组读回值</h2>${result(t.every(v=>v.member&&v.limits.join('|')===[v.quota*100000+' 100000','67108864','16'].join('|')),'成员与限额核对','逐组核对 init 归属、CPU 配额、64 MiB 内存和 16 个任务的上限。')}${table(['容器','cpu.max','memory.max · B','pids.max','init 归属','峰值采样内存'],t.map(v=>[v.name,...v.limits,v.member?'已确认':'未确认',(Math.max(...v.raw.map(r=>r[3]))/1048576).toFixed(2)+' MiB']))}
+ ${t.map(v=>'<details><summary>'+v.quota+' 核组 · 原始计数器</summary>'+table(['时间差 / ms','usage_usec','throttled_usec','内存 / B','任务数'],v.raw.map(r=>[((r[0]-v.raw[0][0])/1e6).toFixed(2),...r.slice(1)]))+'</details>').join('')}</section>`;
+}
+function ns(){
+ const tr=data.trials[group],count=tr?names.filter(k=>tr.ns[k][0]!==tr.ns[k][1]).length:0;
+ heading('进程看见的是同一个系统吗？','比较宿主采集进程与容器 init 在 /proc 下的命名空间链接。',tr?count+' / 5 标识不同':'等待 Linux 记录',!tr||count!==5);
+ $('view').innerHTML=`<section class="card"><div class="between"><h2>Namespace 对照</h2>${tr?'<select aria-label="选择容器" id="group"><option value="0">0.25 核组</option><option value="1">0.75 核组</option></select>':''}</div>
+ ${table(['类型','隔离对象','宿主采集进程',tr?'容器 PID '+tr.pid:'容器 init','结果'],names.map((k,i)=>[k.toUpperCase(),labels[i],...(tr?tr.ns[k]:['—','—']),tr?(tr.ns[k][0]!==tr.ns[k][1]?'不同':'相同'):'未测']))}
+ </section><section class="card lower"><h2>读数从哪里来？</h2><pre>readlink /proc/self/ns/pid\nreadlink /proc/${tr?tr.pid:'&lt;init_pid&gt;'}/ns/pid</pre><p>进程存活时，同类链接指向不同标识，说明它们属于不同的命名空间。报告保留采集时的值，实验结束后进程已清理。这个检查无法单独证明整个系统的安全性。</p></section>`;
+ if(tr){$('group').value=group;$('group').onchange=e=>{group=+e.target.value;draw()}}
+}
+function validate(r){
+ const f=r.files,hash=v=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v),num=n=>Number.isFinite(n)&&n>=0;
+ if(r.schema!=='minibox-lab/1'||![r.at,r.os,r.kernel,r.python].every(s=>typeof s==='string'&&s.length<=80)||!Number.isFinite(Date.parse(r.at))||!hash(f.before)||!Array.isArray(f.hashes)||f.hashes.length!==3||!f.hashes.every(hash)||!Array.isArray(f.checks)||f.checks.length!==3||!f.checks.every(x=>typeof x==='boolean')||!Number.isInteger(f.writers)||!Number.isInteger(f.accepted)||!Array.isArray(r.trials)||![0,2].includes(r.trials.length))throw Error();
+ r.trials.forEach((v,i)=>{
+ if(r.os!=='Linux'||v.quota!==[.25,.75][i]||typeof v.name!=='string'||!/^lab-[a-f0-9]{12}$/.test(v.name)||!Number.isInteger(v.pid)||typeof v.member!=='boolean'||!Array.isArray(v.limits)||v.limits.length!==3||!v.limits.every(s=>typeof s==='string'&&/^[0-9 max]{1,40}$/.test(s))||!names.every(k=>Array.isArray(v.ns[k])&&v.ns[k].length===2&&v.ns[k].every(s=>typeof s==='string'&&/^[a-z]+:\[\d+\]$/.test(s)))||!Array.isArray(v.raw)||v.raw.length<3||v.raw.length>41||v.raw.length!==r.trials[0].raw.length||!v.raw.every((a,j)=>Array.isArray(a)&&a.length===5&&a.every(num)&&(!j||(a[0]>v.raw[j-1][0]&&a[1]>=v.raw[j-1][1]&&a[2]>=v.raw[j-1][2]))))throw Error();
+ const a=v.raw[0],b=v.raw.at(-1),dt=(b[0]-a[0])/1e9;
+ if(![v.mean,v.elapsed,v.throttle].every(num)||Math.abs(v.mean-(b[1]-a[1])/dt/1e6)>.0001||Math.abs(v.elapsed-dt)>.001||v.throttle!==b[2]-a[2])throw Error();
+ });return r;
+}
+tabs.forEach((b,i)=>b.onclick=()=>{tab=i;draw()});
+$('how').onclick=()=>$('guide').showModal();$('print').onclick=()=>window.print();
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>500000)throw Error();data=validate(JSON.parse(await f.text()));$('msg').textContent='';tab=data.trials.length?1:0;phase=1;group=0;draw()}catch{$('msg').textContent='无法读取该报告。请使用 lab.py 生成的完整 JSON 文件（不超过 500 KB）。'}finally{e.target.value=''}};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='MiniBox-'+(data.trials.length?'linux':'portable')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+$('reset').onclick=()=>{data=embedded;tab=0;phase=1;group=0;full=false;$('msg').textContent='';draw()};
+validate(embedded);draw();
+</script></html>

@@ -1,0 +1,67 @@
+test_benchmark_failures (test_competition.PortableTests.test_benchmark_failures) ... ok
+test_handshake (test_competition.PortableTests.test_handshake) ... ok
+test_http_access (test_competition.PortableTests.test_http_access) ... ok
+test_inside (test_competition.PortableTests.test_inside) ... ok
+test_lab_files_and_concurrency (test_competition.PortableTests.test_lab_files_and_concurrency) ... ok
+test_network_lease (test_competition.PortableTests.test_network_lease) ... ok
+test_reservation_preserves_original (test_competition.PortableTests.test_reservation_preserves_original) ... ok
+test_run_input (test_competition.PortableTests.test_run_input) ... ok
+test_snapshot_guard (test_competition.PortableTests.test_snapshot_guard) ... ok
+test_snapshot_recursive_source (test_competition.PortableTests.test_snapshot_recursive_source) ... ok
+test_state_components (test_competition.PortableTests.test_state_components) ... ok
+test_token_check (test_competition.PortableTests.test_token_check) ... ok
+test_trial_missing_evidence (test_competition.PortableTests.test_trial_missing_evidence) ... ok
+test_bad_name (test_config.TestBoxConfig.test_bad_name)
+容器名非法（含下划线）应抛错。 ... ok
+test_missing_fields (test_config.TestBoxConfig.test_missing_fields)
+缺 rootfs 或命令应抛错。 ... ok
+test_valid (test_config.TestBoxConfig.test_valid)
+合法配置通过校验。 ... ok
+test_decimal_and_spaces (test_config.TestParseSize.test_decimal_and_spaces)
+支持小数与空白。 ... ok
+test_int_passthrough (test_config.TestParseSize.test_int_passthrough)
+整数原样返回。 ... ok
+test_invalid (test_config.TestParseSize.test_invalid)
+非法输入抛 ValueError。 ... ok
+test_units (test_config.TestParseSize.test_units)
+各单位的换算正确。 ... ok
+test_all_commands_registered (test_config.TestParser.test_all_commands_registered)
+28 个子命令全部注册。 ... ok
+test_bad_name_rejected (test_config.TestParser.test_bad_name_rejected)
+非法容器名在解析阶段被拒。 ... ok
+test_legacy_rootfs_form (test_config.TestParser.test_legacy_rootfs_form)
+旧写法 --rootfs ./rfs -- /bin/sh 的命令归一。 ... ok
+test_run_with_limits (test_config.TestParser.test_run_with_limits)
+run 命令的配额与位置参数解析。 ... ok
+test_atomic_write_no_temp_leftover (test_state.TestState.test_atomic_write_no_temp_leftover)
+原子写完成后不残留临时文件。 ... ok
+test_events (test_state.TestState.test_events)
+事件追加并可读回。 ... ok
+test_image_crud (test_state.TestState.test_image_crud)
+镜像的保存、读取、列表、删除。 ... ok
+test_json_ensure_ascii_false (test_state.TestState.test_json_ensure_ascii_false)
+中文元数据不被转义成 \u 序列。 ... ok
+test_list_and_delete_container (test_state.TestState.test_list_and_delete_container)
+列出与删除容器。 ... ok
+test_load_corrupted_container (test_state.TestState.test_load_corrupted_container)
+损坏的 JSON 文件读取返回 None 而不抛异常。 ... ok
+test_save_load_container (test_state.TestState.test_save_load_container)
+容器记录保存后可读取，含自动时间戳。 ... ok
+test_current_process_alive (test_util.TestIsPidAlive.test_current_process_alive)
+当前进程自身应被判定为存活。 ... ok
+test_falsy_pid (test_util.TestIsPidAlive.test_falsy_pid)
+空 pid 一律 False。 ... ok
+test_negative_pid (test_util.TestIsPidAlive.test_negative_pid)
+负数 pid 返回 False。 ... ok
+test_nonexistent_pid (test_util.TestIsPidAlive.test_nonexistent_pid)
+不存在的 pid 返回 False。 ... ok
+test_wrong_start_ticks (test_util.TestIsPidAlive.test_wrong_start_ticks)
+传入错误的 start_ticks 应判定为 PID 复用（False）。 ... skipped '无 /proc，跳过 PID 复用校验'
+test_log_functions (test_util.TestLogging.test_log_functions)
+普通日志与错误日志都能调用。 ... [minibox] ERROR: test error
+ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.757s
+
+OK (skipped=1)

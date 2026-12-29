@@ -1,0 +1,13 @@
+[Unit]
+Description=MiniBox resource monitor (sampling /proc and cgroup every 10s)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/minibox
+ExecStart=/opt/minibox/scripts/monitor_loop.sh
+Restart=on-failure
+MemoryMax=32M
+
+[Install]
+WantedBy=multi-user.target

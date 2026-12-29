@@ -1,0 +1,15 @@
+MiniBox relay listening on 0.0.0.0:18081
+web_dir: C:\Users\Tim\Desktop\MiniBox\relay\web
+[relay] 127.0.0.1 - "GET /api/health HTTP/1.1" 200 -
+[relay] 127.0.0.1 - "GET / HTTP/1.1" 200 -
+[relay] 127.0.0.1 - "GET /ws?role=agent&agent_key=testkey HTTP/1.1" 101 -
+[relay] 127.0.0.1 - "GET /ws?role=agent&session=e2e-session-001&agent_key=unused HTTP/1.1" 101 -
+[relay] 127.0.0.1 - "GET /api/health HTTP/1.1" 200 -
+[relay] 127.0.0.1 - "GET /ws?role=agent&agent_key=testkey HTTP/1.1" 101 -
+[relay] 127.0.0.1 - "GET /ws?role=browser&agent_key=unused&session=e2e-session-001 HTTP/1.1" 101 -
+[relay] 127.0.0.1 - "GET /ws?role=agent&agent_key=k HTTP/1.1" 101 -
+[relay] 127.0.0.1 - "GET /api/health HTTP/1.1" 200 -
+[relay] 127.0.0.1 - "GET /api/info HTTP/1.1" 200 -
+[relay] 127.0.0.1 - "GET /api/containers HTTP/1.1" 200 -
+[relay] 127.0.0.1 - "GET /api/images HTTP/1.1" 200 -
+[relay] 127.0.0.1 - "GET /api/events HTTP/1.1" 200 -

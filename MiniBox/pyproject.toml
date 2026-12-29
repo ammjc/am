@@ -1,0 +1,47 @@
+[project]
+name = "minibox"
+version = "1.1.0"
+description = "基于 Linux namespace 与 cgroup v2 的轻量级容器运行时（操作系统课程设计）"
+requires-python = ">=3.10"
+# 核心运行时零第三方依赖：全部基于 Python 标准库 + 系统命令（unshare/nsenter/ip/iptables）
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.5",
+    "mypy>=1.8",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+# 只打包包目录与入口脚本，不打包 Web 前端与部署脚本
+packages = ["minibox", "minibox_web"]
+py-modules = ["minibox"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = ["__pycache__", "deploy", ".workbuddy"]
+
+[tool.ruff.lint]
+# E/F 基础错误、B bugbear（捕获常见隐患）、UP  modernization、I 导入排序
+select = ["E", "F", "B", "UP", "I"]
+ignore = ["E501"]  # 中文 docstring 行偏长，交给格式化处理
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+
+[tool.mypy]
+python_version = "3.10"
+# 渐进式类型：未标注的函数不报错，先让核心模块可检查
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+exclude = ["deploy/"]
